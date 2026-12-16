@@ -70,7 +70,7 @@ de diferença) e deixa a segunda para você revisar em vez de lançar duas vezes
 - No Finanças, em **Ajustes**, toque em **Testar envio**: confirma que URL, `apikey` e chave estão certos.
 - Faça uma compra pequena. Abra o Finanças: ela aparece em **Lançamentos** com a etiqueta *auto*.
 - Se um aviso não for entendido, ele fica em **Capturas → Para revisar**. Cole o texto em **Colar um aviso**
-  para ver como o app interpreta. O interpretador está em `js/parser.js`, com exemplos em `tests/parser.test.mjs`.
+  para ver como o app interpreta. O interpretador está em `parser.js`, com exemplos em `parser.test.mjs`.
 
 ## O que é lançado e o que é ignorado
 

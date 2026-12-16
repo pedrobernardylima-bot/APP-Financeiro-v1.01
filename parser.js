@@ -1,5 +1,5 @@
 // Interpreta o texto de um aviso de banco (SMS, e-mail, Apple Pay) e devolve um lançamento.
-// Funciona no navegador e no Node (testes em tests/parser.test.mjs).
+// Funciona no navegador e no Node (testes em parser.test.mjs).
 
 import { parseValorBR, semAcento, isoLocal, arred } from './format.js';
 

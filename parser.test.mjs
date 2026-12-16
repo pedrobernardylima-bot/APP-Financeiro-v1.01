@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { interpretar } from '../js/parser.js';
-import { categorizar } from '../js/categorias.js';
-import { parseValorBR } from '../js/format.js';
+import { interpretar } from './parser.js';
+import { categorizar } from './categorias.js';
+import { parseValorBR } from './format.js';
 
 const ctx = { recebidoEm: '2026-12-15T14:40:00' };
 

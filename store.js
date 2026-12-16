@@ -143,7 +143,7 @@ export class NuvemStore {
     if (!r.ok) {
       const msg = j?.message || `Erro ${r.status}`;
       if (/relation .* does not exist|Could not find the table/i.test(msg)) {
-        throw new ErroNuvem('As tabelas não existem no Supabase. Rode o arquivo supabase/schema.sql no SQL Editor do projeto.', r.status);
+        throw new ErroNuvem('As tabelas não existem no Supabase. Rode o arquivo schema.sql no SQL Editor do projeto.', r.status);
       }
       throw new ErroNuvem(msg, r.status);
     }

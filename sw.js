@@ -1,10 +1,10 @@
 // Service worker: o app abre sem internet. Arquivos do app vêm da rede quando possível (pega atualizações)
 // e do cache quando offline. Chamadas ao Supabase nunca passam pelo cache.
-const CACHE = 'financas-v1.0.1';
+const CACHE = 'financas-v1.0.2';
 const ARQUIVOS = [
-  './', './index.html', './css/app.css', './manifest.webmanifest',
-  './js/app.js', './js/format.js', './js/parser.js', './js/categorias.js', './js/store.js',
-  './js/processamento.js', './js/grafico.js', './icons/icon.svg', './icons/apple-touch-icon.png',
+  './', './index.html', './app.css', './manifest.webmanifest',
+  './app.js', './format.js', './parser.js', './categorias.js', './store.js',
+  './processamento.js', './grafico.js', './icon.svg', './apple-touch-icon.png',
 ];
 
 self.addEventListener('install', e => {

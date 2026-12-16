@@ -8,7 +8,7 @@ import { lerConf, salvarConf, criarStore, LocalStore, NuvemStore } from './store
 import { processarPendentes } from './processamento.js';
 import { desenharSaldo } from './grafico.js';
 
-const VERSAO = '1.0.1';
+const VERSAO = '1.0.2';
 const $ = s => document.querySelector(s);
 const movimento = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -420,7 +420,7 @@ function renderAjustes() {
         <label class="seg-op seg-modo"><input type="radio" name="modo" value="nuvem" ${nuvem ? 'checked' : ''}><span>Nuvem (Supabase)</span></label>
       </div>
       ${!nuvem ? `<p class="texto">Os dados ficam só neste navegador. Bom para começar, mas o Atalho do iPhone não consegue mandar avisos para cá, e apagar os dados do Safari apaga tudo. Para a captura automática, use a nuvem.</p>` : `
-      <p class="texto">Crie um projeto grátis em <b>supabase.com</b>, rode o arquivo <code>supabase/schema.sql</code> no SQL Editor e copie a URL e a chave <b>anon public</b> (ou <b>publishable</b>) em Project Settings → API.</p>
+      <p class="texto">Crie um projeto grátis em <b>supabase.com</b>, rode o arquivo <code>schema.sql</code> no SQL Editor e copie a URL e a chave <b>anon public</b> (ou <b>publishable</b>) em Project Settings → API.</p>
       <label class="campo"><span>URL do projeto</span><input id="cfUrl" placeholder="https://xxxx.supabase.co" value="${esc(conf.url)}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
       <label class="campo"><span>Chave pública (anon / publishable)</span><input id="cfChave" placeholder="eyJ… ou sb_publishable_…" value="${esc(conf.chave)}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
       <div class="btns" style="margin-bottom:14px"><button class="btn" data-acao="salvar-conexao">Salvar conexão</button></div>
@@ -515,7 +515,7 @@ function guiaAtalho(corpo) {
         Em <b>p_texto</b>, use a variável <b>Conteúdo</b> da mensagem (SMS/e-mail). Para Apple Pay, escreva <code>Apple Pay: compra de</code> + variável <b>Valor</b> + <code>em</code> + variável <b>Comerciante</b>. Em <b>p_origem</b>: <code>sms</code>, <code>email</code> ou <code>wallet</code>.</li>
       <li>Toque em <b>Testar envio</b> aqui para conferir a conexão. Depois, faça uma compra pequena: ela aparece em Capturas quando você abrir o app.</li>
     </ol>
-    <p class="nota">O passo a passo com imagens está no arquivo docs/ATALHOS.md do projeto.</p>
+    <p class="nota">O passo a passo com imagens está no arquivo ATALHOS.md do projeto.</p>
   </details>`;
 }
 
@@ -724,7 +724,7 @@ const acoes = {
       });
       if (!r.ok) {
         const j = await r.json().catch(() => ({}));
-        throw new Error(/does not exist|Could not find the function/i.test(j.message || '') ? 'A função capturar não existe. Rode supabase/schema.sql de novo.' : (j.message || `Erro ${r.status}`));
+        throw new Error(/does not exist|Could not find the function/i.test(j.message || '') ? 'A função capturar não existe. Rode schema.sql de novo.' : (j.message || `Erro ${r.status}`));
       }
       toast('Envio de teste chegou. A conexão do Atalho funciona.');
       await carregar({ silencioso: true });
